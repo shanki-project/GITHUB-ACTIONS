@@ -1,0 +1,17 @@
+name: my first workflow
+on: workflow_dispatch
+jobs:
+  job-1:
+    - name: first job
+      steps:
+        - name: first step
+          run: |
+            cat << 'EOF' > config.json
+            {
+              "environment": "production",
+              "region": "ap-south-1",
+              "api_url": "${{ vars.API_URL }}"
+            }
+            EOF
+        - name: step 2
+          run: echo "hello"
